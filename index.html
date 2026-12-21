@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10141c">
+<meta name="description" content="Explore the Fortinet Security Fabric as a connected, interactive product map.">
+<title>Fortinet Security Fabric | Explorer V2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><a href="https://www.fortinet.com/" target="_blank" rel="noopener" aria-label="Fortinet"><img src="icons/logo.svg" alt="Fortinet"></a><span class="brand-divider"></span><span>Security Fabric<span class="brand-sub"> Explorer</span> <span class="version-label">V2</span></span></div>
+  <nav class="tabs" aria-label="Explore the Fabric"><button class="tab active" data-tab="map"><span class="tab-icon">◎</span> Fabric map</button><button class="tab" data-tab="directory"><span class="tab-icon">▦</span> Product directory</button><button class="tab" data-tab="partners"><span class="tab-icon">◈</span> Alliance partners</button><button class="tab" data-tab="resources"><span class="tab-icon">⌑</span> Resources</button></nav>
+</header>
+<main>
+<section class="intro">
+  <div><div class="eyebrow"><span class="redline"></span> FORTINET SECURITY FABRIC</div><h1>Explore the connected Fabric<span>.</span></h1><p>Follow the threads between networking, security, and operations.</p></div>
+</section>
+<section class="map-view" id="map-view" aria-label="Interactive Fabric map">
+ <div class="map-frame">
+   <div class="map-heading"><div class="map-navigation" role="group" aria-label="Fabric navigation"><button id="map-back" class="map-nav-button" type="button" disabled>Back</button><button id="reset" class="map-nav-button home-button" type="button" title="Return to the complete Security Fabric map"><span class="home-fabric-mark" aria-hidden="true"></span>Full Fabric</button></div><div class="map-search-slot" id="map-search-slot"><div class="search-zone"><div class="searchbox"><span class="search-icon" aria-hidden="true"></span><input id="search" type="text" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Find a product, e.g. FortiGate" aria-label="Search the product portfolio" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="search-results" aria-expanded="false"><button class="search-trigger" id="search-trigger" type="button" aria-label="Open product search" title="Show all products ( / )" aria-controls="search-results" aria-expanded="false">/</button></div><div id="search-results" class="search-results" role="listbox" aria-label="Matching products" hidden></div></div></div><span id="crumb-current" aria-live="polite"></span></div>
+   <div class="integration-toolbar" id="integration-toolbar" hidden>
+     <div class="integration-toggle-group"><button id="integration-toggle" type="button" role="switch" aria-checked="false" class="integration-toggle"><span class="switch-track" aria-hidden="true"><span></span></span><span>Third-party integrations</span></button><span id="integration-total" class="integration-total"></span></div>
+     <div id="integration-controls" class="integration-controls" hidden><input id="integration-search" type="search" autocomplete="off" placeholder="Filter partners…" aria-label="Filter third-party integrations"><span id="integration-range" class="integration-visible-range" aria-live="polite"></span></div>
+   </div>
+   <div class="stage" id="stage" aria-label="Connected product map. Select a node to explore related products. Drag to pan.">
+     <div class="space-dots"></div>
+     <div class="world" id="world"><canvas id="threads" width="2400" height="1640" aria-hidden="true"></canvas><div id="nodes"></div><div class="partner-map-panel" id="partner-map-panel" role="region" aria-label="Scrollable alliance partners" tabindex="0" hidden></div><div id="integration-map-labels" hidden aria-hidden="true"><span class="fabric-lane-label">FORTINET PRODUCTS</span><span class="partner-lane-label">ALLIANCE PARTNERS</span></div></div>
+     <div class="stage-tools" aria-label="Map controls">
+       <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="fit" aria-label="Fit map" title="Fit map"><span class="fit-icon"></span></button>
+     </div>
+     <div class="map-hint"><span class="ring-icon"></span><span>Click to explore <i></i> Drag to pan</span></div>
+   </div>
+   <div class="map-footer"><div class="map-stats"><span><b id="product-count">55</b> products</span><span class="stat-sep"></span><span><b id="area-count">7</b> solution areas</span></div><span>Conceptual view, not a compatibility matrix</span></div>
+ </div>
+ <aside class="inspector" id="inspector" aria-live="polite"></aside>
+</section>
+<section class="directory-view" id="directory-view" hidden><div class="directory-top"><div><h2>Product directory</h2><p>Browse the entire portfolio by solution area.</p></div><label class="directory-filter">Solution area <select id="directory-filter"><option value="all">All solution areas</option></select></label></div><div id="directory-list"></div></section>
+<section class="directory-view alliance-view" id="partners-view" hidden>
+ <div class="directory-top"><div><h2>Alliance partners</h2><p>Explore the Fortinet Fabric-Ready and Open Ecosystem partner catalog.</p></div><a class="source-link" href="https://www.fortinet.com/partners/partnerships/alliance-partners" target="_blank" rel="noopener noreferrer">Official partner directory</a></div>
+ <div class="alliance-filters"><input id="alliance-search" type="search" autocomplete="off" placeholder="Search partner name or description" aria-label="Search alliance partners"><label>Product integration<select id="alliance-product" aria-label="Fortinet product integration"><option value="">All products</option><option value="__none">No product listed</option></select></label><label>Functionality<select id="alliance-function" aria-label="Partner functionality"><option value="">All functionalities</option></select></label></div>
+ <div class="alliance-results-heading"><span id="alliance-count" aria-live="polite"></span><div class="integration-pager"><button id="alliance-prev" type="button" aria-label="Previous partner page">‹</button><span id="alliance-range"></span><button id="alliance-next" type="button" aria-label="Next partner page">›</button></div></div>
+ <div id="alliance-list" class="alliance-grid"></div>
+ <div class="alliance-bottom"><p>Source: provided Fortinet alliance partner catalog, retrieved December 20, 2026. Listings are not a complete compatibility matrix. Partners without a listed product are not linked to a Fabric product.</p></div>
+</section>
+<section class="resources-view" id="resources-view" hidden><div class="directory-top"><div><h2>Fortinet resources</h2><p>Explore technical documentation, demos, training, and more.</p></div></div><div id="resource-list" class="resource-grid"></div></section>
+<footer><span>Fortinet Security Fabric product guide · Source guide dated December 2026</span><span>Interactive portfolio explorer · V2</span></footer>
+</main>
+<script src="data.js"></script><script src="partners.js"></script><script src="app.js"></script>
+</body></html>
