@@ -3,33 +3,7 @@ const $=s=>document.querySelector(s);
 $('#product-count').textContent=PRODUCTS.length;
 $('#area-count').textContent=CATEGORIES.length;
 const C=Object.fromEntries(CATEGORIES.map(c=>[c.id,c])), P=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
-// Separate accent palettes keep graph threads and labels legible on either surface.
-const darkPalette={partner:'#e9bd7b',net:'#ff6a5c',sase:'#b092f4',app:'#6eb5ff',soc:'#43d6da',mgmt:'#b3c4df',ai:'#74d5a4',svc:'#f4be70'};
-const lightPalette={partner:'#966319',net:'#c83229',sase:'#7352ba',app:'#2769ae',soc:'#087f89',mgmt:'#536b8e',ai:'#22845a',svc:'#ad700c'};
-let theme=document.documentElement.dataset.theme==='light'?'light':'dark';
-const palette={...(theme==='light'?lightPalette:darkPalette)};
-function applyTheme(next,persist=false){
- const root=document.documentElement, previous={...palette};
- theme=next==='light'?'light':'dark';
- root.dataset.theme=theme;
- Object.assign(palette,theme==='light'?lightPalette:darkPalette);
- // Update existing color accents without rebuilding nodes, resetting the camera, or losing scroll.
- const colors=new Map(Object.keys(previous).map(key=>[previous[key],palette[key]]));
- for(const el of document.querySelectorAll('[style*="--c"]')){
-  const color=el.style.getPropertyValue('--c').trim();
-  if(colors.has(color))el.style.setProperty('--c',colors.get(color));
- }
- const button=$('#theme-toggle');
- button.setAttribute('aria-pressed',String(theme==='light'));
- button.title=theme==='light'?'Switch to dark theme':'Switch to light theme';
- document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f4f6f9':'#10141c';
- if(persist)try{localStorage.setItem('fabric-theme',theme)}catch{}
-}
-applyTheme(theme);
-$('#theme-toggle').addEventListener('click',e=>{
- e.stopPropagation();
- applyTheme(theme==='light'?'dark':'light',true);
-});
+const palette={partner:'#e9bd7b',net:'#ff6a5c',sase:'#b092f4',app:'#6eb5ff',soc:'#43d6da',mgmt:'#b3c4df',ai:'#74d5a4',svc:'#f4be70'};
 const pillarAlias={app:'Cloud & App Security',mgmt:'Management & Ops',sase:'Unified SASE & Identity',net:'Secure Networking',soc:'Security Operations',ai:'FortiAI',svc:'FortiGuard & Services'};
 const marks={net:'⌘',sase:'◇',app:'☁',soc:'◎',mgmt:'▥',ai:'✧',svc:'⬡'};
 const alias={'forticamera-fortirecorder':'FortiCamera / Recorder','fortivoice-fortifone':'FortiVoice / Fone','fortiguard-security-services':'FortiGuard Services','incident-response-readiness':'Incident Response','soc-as-a-service-mdr':'SOCaaS & MDR','fortiedr-fortixdr':'FortiEDR / XDR','fortidevice-caasm':'FortiDevice CAASM','fortimanagement-cloud':'Management Cloud','advanced-bot-protection':'Bot Protection','fortinet-rugged':'Fortinet Rugged'};
@@ -312,7 +286,7 @@ function draw(now){
  }
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,1200,820);
  // Subtle concentric tracks bring out the web rather than imposing a rigid hierarchy.
- ctx.lineWidth=1;ctx.strokeStyle=theme==='light'?'#56718d35':'#758db31c';ctx.setLineDash([3,8]);
+ ctx.lineWidth=1;ctx.strokeStyle='#758db31c';ctx.setLineDash([3,8]);
  for(let r of [1,1.7]){ctx.beginPath();ctx.ellipse($('#integration-map-labels').hidden?600:410,410,($('#integration-map-labels').hidden?230:160)*r,166*r,0,0,2*Math.PI);ctx.stroke()}
  ctx.setLineDash([]);
  const edgeOrder={ambient:0,branch:1,partnerSecondary:2,main:3,partner:4,partnerActive:5};
@@ -329,12 +303,12 @@ function draw(now){
   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(mx,my,b.x,b.y);
   ctx.strokeStyle=gradient;ctx.lineWidth=isPartner?(partnerActive?2.8:partnerSecondary?1.2:1.8):ambient?1:branch?1.45:2.1;
   ctx.setLineDash(isPartner?[6,5]:ambient?[4,6]:[]);
-  ctx.shadowBlur=theme==='light'?0:ambient?0:branch?4:10;ctx.shadowColor=rgba(c2,.34);ctx.stroke();ctx.shadowBlur=0;ctx.setLineDash([]);
+  ctx.shadowBlur=ambient?0:branch?4:10;ctx.shadowColor=rgba(c2,.34);ctx.stroke();ctx.shadowBlur=0;ctx.setLineDash([]);
   if(!ambient&&!partnerSecondary&&!reduced&&opacity>.7&&t>.9){
    const phase=(now*(branch?.00018:.00014)+i*.19)%1;
    const pt=curvePoint(a,b,phase,bend);
    ctx.beginPath();ctx.arc(pt.x,pt.y,branch?2:2.8,0,Math.PI*2);
-   ctx.fillStyle=rgba(c2,branch?.7:1);ctx.shadowColor=c2;ctx.shadowBlur=theme==='light'?0:12;ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle=rgba(c2,branch?.7:1);ctx.shadowColor=c2;ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
   }
  }
  requestAnimationFrame(draw);
