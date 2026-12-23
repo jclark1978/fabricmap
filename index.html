@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10141c">
+<script>try{if(localStorage.getItem("fabric-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <meta name="description" content="Explore the Fortinet Security Fabric as a connected, interactive product map.">
 <title>Fortinet Security Fabric | Explorer V2</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><a href="https://www.fortinet.com/" target="_blank" rel="noopener" aria-label="Fortinet"><img src="icons/logo.svg" alt="Fortinet"></a><span class="brand-divider"></span><span>Security Fabric<span class="brand-sub"> Explorer</span> <span class="version-label">V2</span></span></div>
+  <div class="brand"><a href="https://www.fortinet.com/" target="_blank" rel="noopener" aria-label="Fortinet"><img class="logo-dark" src="icons/logo.svg" alt="Fortinet"><img class="logo-light" src="icons/logo-light.svg" alt="" aria-hidden="true"></a><span class="brand-divider"></span><span>Security Fabric<span class="brand-sub"> Explorer</span> <span class="version-label">V2</span></span></div>
   <nav class="tabs" aria-label="Explore the Fabric"><button class="tab active" data-tab="map"><span class="tab-icon">◎</span> Fabric map</button><button class="tab" data-tab="directory"><span class="tab-icon">▦</span> Product directory</button><button class="tab" data-tab="partners"><span class="tab-icon">◈</span> Alliance partners</button><button class="tab" data-tab="resources"><span class="tab-icon">⌑</span> Resources</button></nav>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" title="Switch to light theme">
+    <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+  </button>
 </header>
 <main>
 <section class="intro">

@@ -11,6 +11,7 @@ This repository contains the standalone static web application (V2). There are n
 - **Back** and **Full Fabric** navigation, plus browser history support.
 - Product search: press `/` or click the slash button, type to filter, then select a product. Arrow keys and Enter work in the search results.
 - Map pan, zoom, and fit controls.
+- Light and dark themes, switched with the sun/moon button in the top-right; the preference is saved in the browser.
 - Optional third-party integration layer for products with listed alliance partners. A scrollable partner panel sizes to its contents, and the connection lines follow the visible partners.
 - Partner details with descriptions, listed Fortinet integrations, and available resources.
 - Alliance partner directory containing the 344 entries in the supplied December 2026 catalog, filterable by product, name, or functionality.
@@ -21,8 +22,8 @@ This repository contains the standalone static web application (V2). There are n
 Clone the repository:
 
 ```bash
-git clone https://github.com/jclark1978/fortinet-fabric-map.git
-cd fortinet-fabric-map
+git clone https://github.com/jclark1978/fabricmap.git
+cd fabricmap
 ```
 
 Start a local static HTTP server with Python 3:
@@ -35,12 +36,12 @@ Open [http://localhost:8000](http://localhost:8000) in your browser. No package 
 
 ## Hosting
 
-Deploy the repository's static files to any static web host. For GitHub Pages, navigate to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The repository includes a `.nojekyll` file so GitHub Pages serves the assets directly. This repository does not automatically enable Pages or modify the existing hosted site.
+Deploy the repository's static files to any static web host. For GitHub Pages, navigate to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The repository includes a `.nojekyll` file so GitHub Pages serves the assets directly. The existing CNAME configures `fabricmap.fortijeff.com`; keep it when deploying from the repository.
 
 ## Repository layout
 
 ```text
-fortinet-fabric-map/
+fabricmap/
 ├── index.html          # Application shell and panels
 ├── style.css           # Layout, visual theme, graph and partner styling
 ├── app.js              # Map, relationships, search, integration and navigation logic
@@ -52,6 +53,7 @@ fortinet-fabric-map/
 ├── CHANGELOG.md
 ├── README.md
 ├── .gitignore
+├── CNAME               # Custom GitHub Pages domain
 └── .nojekyll
 ```
 

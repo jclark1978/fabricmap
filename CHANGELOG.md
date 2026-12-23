@@ -2,6 +2,8 @@
 
 ## V2 — December 2026
 
+- Added a persistent light/dark theme toggle with theme-specific map, partner, search, directory, and resource styling. The original dark theme remains the default.
+
 - Added the optional Fabric-Ready alliance integration layer using the supplied 344-partner catalog.
 - Added searchable alliance partner directory, partner resources, and product-specific integration details.
 - Replaced integration pagination with a bounded, independently scrolling partner panel that shrinks for small lists.
